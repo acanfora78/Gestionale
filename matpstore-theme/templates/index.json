@@ -1,0 +1,171 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "overlay_opacity": 45,
+        "height": "full",
+        "alignment": "left",
+        "badge": "",
+        "eyebrow": "Stagione 2026/27",
+        "title": "Sotto i riflettori",
+        "title_accent": "la tua maglia",
+        "subtitle": "Le nuove maglie 26/27 di Serie A, Premier League, LaLiga, Bundesliga e Ligue 1. Versione Fan o Player, con nome e numero.",
+        "button_label_1": "Scopri i nuovi arrivi",
+        "button_link_1": "shopify://collections/nuovi-arrivi",
+        "button_label_2": "Scegli il campionato",
+        "button_link_2": "shopify://collections/serie-a",
+        "info_1": "Fan & Player",
+        "info_2": "Nome e numero",
+        "info_3": "Assistenza WhatsApp"
+      }
+    },
+    "promo-banner": {
+      "type": "promo-banner",
+      "disabled": true,
+      "settings": {
+        "tint": "#B3122E",
+        "eyebrow": "Natale 2026",
+        "title": "Regala la sua maglia",
+        "text": "<p>Scegli la squadra del cuore, aggiungi nome e numero e completa il regalo con una gift card.</p>",
+        "button_label": "Idee regalo",
+        "button_link": "shopify://collections/gift-card",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "league-chips": {
+      "type": "league-chips",
+      "blocks": {
+        "chip-1": { "type": "chip", "settings": { "label": "Serie A", "link": "shopify://collections/serie-a" } },
+        "chip-2": { "type": "chip", "settings": { "label": "Premier League", "link": "shopify://collections/premier-league" } },
+        "chip-3": { "type": "chip", "settings": { "label": "LaLiga", "link": "shopify://collections/laliga" } },
+        "chip-4": { "type": "chip", "settings": { "label": "Bundesliga", "link": "shopify://collections/bundesliga" } },
+        "chip-5": { "type": "chip", "settings": { "label": "Ligue 1", "link": "shopify://collections/ligue-1" } },
+        "chip-6": { "type": "chip", "settings": { "label": "Nazionali", "link": "shopify://collections/nazionali" } },
+        "chip-7": { "type": "chip", "settings": { "label": "Retrò", "link": "shopify://collections/retro" } },
+        "chip-8": { "type": "chip", "settings": { "label": "Bambino", "link": "shopify://collections/bambino" } },
+        "chip-9": { "type": "chip", "settings": { "label": "Basket", "link": "shopify://collections/basket" } },
+        "chip-10": { "type": "chip", "settings": { "label": "Canotte", "link": "shopify://collections/canotte" } },
+        "chip-11": { "type": "chip", "settings": { "label": "Gift card", "link": "shopify://collections/gift-card" } }
+      },
+      "block_order": ["chip-1", "chip-2", "chip-3", "chip-4", "chip-5", "chip-6", "chip-7", "chip-8", "chip-9", "chip-10", "chip-11"],
+      "settings": { "label": "Scegli il campionato", "padding_top": 20, "padding_bottom": 20 }
+    },
+    "new-arrivals": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "Appena arrivate",
+        "title": "Nuovi arrivi 26/27",
+        "text": "",
+        "collection": "nuovi-arrivi",
+        "limit": 8,
+        "columns_desktop": 4,
+        "show_view_all": true,
+        "padding_top": 88,
+        "padding_bottom": 88
+      }
+    },
+    "dual-banner": {
+      "type": "dual-banner",
+      "blocks": {
+        "retro": { "type": "banner", "settings": { "eyebrow": "Leggende", "title": "Retrò", "text": "Le maglie che hanno fatto la storia del calcio.", "button_label": "Scopri il Retrò", "link": "shopify://collections/retro" } },
+        "kids": { "type": "banner", "settings": { "eyebrow": "Kit completi", "title": "Bambino", "text": "Maglia e pantaloncini per i piccoli tifosi.", "button_label": "Scopri i kit bambino", "link": "shopify://collections/bambino" } }
+      },
+      "block_order": ["retro", "kids"],
+      "settings": { "title": "" }
+    },
+    "usp": {
+      "type": "usp-strip",
+      "blocks": {
+        "usp-1": { "type": "usp", "settings": { "icon": "truck", "title": "Spedizione gratuita", "text": "Sopra i 79 €" } },
+        "usp-2": { "type": "usp", "settings": { "icon": "return", "title": "Resi gratuiti", "text": "Cambio taglia senza pensieri" } },
+        "usp-3": { "type": "usp", "settings": { "icon": "shield", "title": "Pagamenti sicuri", "text": "Carta, PayPal e altri metodi" } },
+        "usp-4": { "type": "usp", "settings": { "icon": "whatsapp", "title": "Assistenza WhatsApp", "text": "Ti rispondiamo in chat" } }
+      },
+      "block_order": ["usp-1", "usp-2", "usp-3", "usp-4"]
+    },
+    "teams-serie-a": {
+      "type": "team-grid",
+      "blocks": {
+        "t1": { "type": "team", "settings": { "name": "Squadra 1" } },
+        "t2": { "type": "team", "settings": { "name": "Squadra 2" } },
+        "t3": { "type": "team", "settings": { "name": "Squadra 3" } },
+        "t4": { "type": "team", "settings": { "name": "Squadra 4" } },
+        "t5": { "type": "team", "settings": { "name": "Squadra 5" } },
+        "t6": { "type": "team", "settings": { "name": "Squadra 6" } }
+      },
+      "block_order": ["t1", "t2", "t3", "t4", "t5", "t6"],
+      "settings": {
+        "eyebrow": "Campionato",
+        "title": "Squadre di Serie A",
+        "background": "transparent",
+        "spotlight": true,
+        "center": false,
+        "columns_desktop": 6,
+        "view_all_label": "Tutta la Serie A",
+        "view_all_link": "shopify://collections/serie-a"
+      }
+    },
+    "fan-vs-player": {
+      "type": "fan-vs-player",
+      "blocks": {
+        "r1": { "type": "row", "settings": { "label": "Vestibilità", "fan": "Regolare, comoda", "player": "Aderente, slim" } },
+        "r2": { "type": "row", "settings": { "label": "Tessuto", "fan": "Più spesso e resistente", "player": "Leggero e traspirante" } },
+        "r3": { "type": "row", "settings": { "label": "Stemma e logo", "fan": "Ricamati o cuciti", "player": "Termosaldati" } },
+        "r4": { "type": "row", "settings": { "label": "Taglie", "fan": "Taglia abituale", "player": "Consigliata una taglia in più" } },
+        "r5": { "type": "row", "settings": { "label": "Ideale per", "fan": "Stadio e tempo libero", "player": "Collezionisti e sport" } }
+      },
+      "block_order": ["r1", "r2", "r3", "r4", "r5"],
+      "settings": {
+        "eyebrow": "Quale scegliere",
+        "title": "Versione Fan vs Player",
+        "text": "Stessi colori, due modi di indossarli. Ecco cosa cambia tra le due versioni.",
+        "fan_title": "Fan",
+        "fan_tagline": "Per la curva, per tutti i giorni",
+        "fan_button": "Maglie versione Fan",
+        "player_title": "Player",
+        "player_tagline": "Come quella in campo",
+        "player_button": "Maglie versione Player"
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "rev-1": { "type": "review", "settings": { "rating": "0", "quote": "Incolla qui il testo di una recensione reale di un cliente.", "author": "Nome cliente", "detail": "Città · Prodotto acquistato" } },
+        "rev-2": { "type": "review", "settings": { "rating": "0", "quote": "Incolla qui il testo di una recensione reale di un cliente.", "author": "Nome cliente", "detail": "Città · Prodotto acquistato" } },
+        "rev-3": { "type": "review", "settings": { "rating": "0", "quote": "Incolla qui il testo di una recensione reale di un cliente.", "author": "Nome cliente", "detail": "Città · Prodotto acquistato" } }
+      },
+      "block_order": ["rev-1", "rev-2", "rev-3"],
+      "settings": { "eyebrow": "Dicono di noi", "title": "La voce della curva", "link_label": "Tutte le recensioni" }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": { "type": "question", "settings": { "question": "Che differenza c'è tra versione Fan e Player?", "answer": "<p>La versione Fan ha vestibilità regolare e tessuto più resistente, pensata per l'uso quotidiano. La Player è identica a quella indossata in campo: taglio aderente e tessuto tecnico leggero. Per la Player consigliamo una taglia in più.</p>" } },
+        "q2": { "type": "question", "settings": { "question": "Come scelgo la taglia giusta?", "answer": "<p>In ogni pagina prodotto trovi la guida taglie con le misure in centimetri. Se sei tra due taglie, scegli la più grande o scrivici su WhatsApp.</p>" } },
+        "q3": { "type": "question", "settings": { "question": "Posso personalizzare la maglia con nome e numero?", "answer": "<p>Sì, nella pagina prodotto puoi inserire nome e numero prima di aggiungere al carrello. Le maglie personalizzate non possono essere cambiate o rese.</p>" } },
+        "q4": { "type": "question", "settings": { "question": "Quanto costa la spedizione?", "answer": "<p>La spedizione è gratuita sopra la soglia indicata nella barra in alto. I costi esatti e i tempi di consegna sono mostrati al checkout prima del pagamento.</p>" } },
+        "q5": { "type": "question", "settings": { "question": "Come posso tracciare il mio ordine?", "answer": "<p>Quando l'ordine parte ricevi un'email con il numero di spedizione. Inseriscilo nella pagina Traccia il tuo ordine.</p>" } }
+      },
+      "block_order": ["q1", "q2", "q3", "q4", "q5"],
+      "settings": {
+        "eyebrow": "Domande frequenti",
+        "title": "Tutto quello che devi sapere",
+        "text": "<p>Non trovi la risposta? Scrivici, ti aiutiamo a scegliere taglia e versione.</p>",
+        "show_whatsapp": true,
+        "open_first": true
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "eyebrow": "Newsletter",
+        "title": "Entra nello spogliatoio",
+        "text": "<p>Nuove maglie, restock e promozioni in anteprima. Niente spam, solo calcio.</p>",
+        "button_label": "Iscriviti"
+      }
+    }
+  },
+  "order": ["hero", "promo-banner", "league-chips", "new-arrivals", "dual-banner", "usp", "teams-serie-a", "fan-vs-player", "testimonials", "faq", "newsletter"]
+}

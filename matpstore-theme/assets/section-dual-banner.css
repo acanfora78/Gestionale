@@ -1,0 +1,15 @@
+.dual-banner { display: grid; gap: 1rem; }
+@media (min-width: 750px) { .dual-banner { grid-template-columns: 1fr 1fr; gap: 1.25rem; } }
+.dual-banner__item { position: relative; display: flex; align-items: flex-end; min-height: 420px; border-radius: calc(var(--radius) * 1.4); overflow: hidden; border: 1px solid var(--c-border); isolation: isolate; transition: border-color var(--t), box-shadow var(--t); }
+@media (min-width: 990px) { .dual-banner__item { min-height: 580px; } }
+.dual-banner__media { position: absolute; inset: 0; z-index: -1; background: var(--c-surface); }
+.dual-banner__media img, .dual-banner__media svg { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+.dual-banner__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(var(--c-bg-rgb), .92) 100%); }
+.dual-banner__item:hover { border-color: var(--c-accent); box-shadow: 0 0 0 1px var(--c-accent); }
+.dual-banner__item:hover img, .dual-banner__item:hover svg { transform: scale(1.05); }
+.dual-banner__item:hover .link-arrow { color: var(--c-accent); }
+.dual-banner__item:hover .link-arrow .icon { transform: translateX(4px); }
+.dual-banner__content { display: grid; gap: .7rem; padding: 1.75rem; justify-items: start; }
+@media (min-width: 990px) { .dual-banner__content { padding: 2.5rem; } }
+.dual-banner__title { font-size: clamp(3rem, 9vw, 5.5rem); line-height: .85; }
+.dual-banner__text { color: rgba(var(--c-text-rgb), .8); max-width: 26rem; }

@@ -1,0 +1,116 @@
+{{ 'section-fan-vs-player.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="section fvp spotlight">
+  {% render 'pitch-lines', variant: 'center' %}
+  <div class="page-width fvp__inner">
+    <div class="section-header center">
+      <div class="section-header__text">
+        {%- if s.eyebrow != blank -%}<span class="eyebrow">{{ s.eyebrow }}</span>{%- endif -%}
+        <h2 class="h2">{{ s.title }}</h2>
+        {%- if s.text != blank -%}<p>{{ s.text }}</p>{%- endif -%}
+      </div>
+    </div>
+
+    <div class="fvp__grid">
+      <article class="fvp__card reveal">
+        <div class="fvp__media" aria-hidden="true">
+          {%- if s.fan_image != blank -%}
+            {{ s.fan_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '400, 600, 900', sizes: '(min-width: 990px) 40vw, 100vw', alt: '' }}
+          {%- else -%}
+            {{ 'product-apparel-2' | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- endif -%}
+        </div>
+        <div class="fvp__head">
+          <h3 class="fvp__name">{{ s.fan_title }}</h3>
+          <p class="text-muted">{{ s.fan_tagline }}</p>
+        </div>
+        <dl class="fvp__list">
+          {%- for block in section.blocks -%}
+            <div class="fvp__row" {{ block.shopify_attributes }}>
+              <dt>{{ block.settings.label }}</dt>
+              <dd>{{ block.settings.fan }}</dd>
+            </div>
+          {%- endfor -%}
+        </dl>
+        {%- if s.fan_link != blank -%}
+          <a href="{{ s.fan_link }}" class="button button--secondary button--full">{{ s.fan_button }}</a>
+        {%- endif -%}
+      </article>
+
+      <div class="fvp__vs" aria-hidden="true">VS</div>
+
+      <article class="fvp__card fvp__card--player reveal">
+        <div class="fvp__media" aria-hidden="true">
+          {%- if s.player_image != blank -%}
+            {{ s.player_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '400, 600, 900', sizes: '(min-width: 990px) 40vw, 100vw', alt: '' }}
+          {%- else -%}
+            {{ 'product-apparel-3' | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- endif -%}
+        </div>
+        <div class="fvp__head">
+          <h3 class="fvp__name">{{ s.player_title }}</h3>
+          <p class="text-muted">{{ s.player_tagline }}</p>
+        </div>
+        <dl class="fvp__list">
+          {%- for block in section.blocks -%}
+            <div class="fvp__row">
+              <dt>{{ block.settings.label }}</dt>
+              <dd>{{ block.settings.player }}</dd>
+            </div>
+          {%- endfor -%}
+        </dl>
+        {%- if s.player_link != blank -%}
+          <a href="{{ s.player_link }}" class="button button--full">{{ s.player_button }}</a>
+        {%- endif -%}
+      </article>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Fan vs Player",
+  "tag": "div",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Occhiello", "default": "Quale scegliere" },
+    { "type": "text", "id": "title", "label": "Titolo", "default": "Versione Fan vs Player" },
+    { "type": "textarea", "id": "text", "label": "Introduzione", "default": "Stessi colori, due modi di indossarli. Ecco cosa cambia tra le due versioni." },
+    { "type": "header", "content": "Fan" },
+    { "type": "image_picker", "id": "fan_image", "label": "Immagine Fan" },
+    { "type": "text", "id": "fan_title", "label": "Titolo", "default": "Fan" },
+    { "type": "text", "id": "fan_tagline", "label": "Sottotitolo", "default": "Per la curva, per tutti i giorni" },
+    { "type": "text", "id": "fan_button", "label": "Pulsante", "default": "Maglie versione Fan" },
+    { "type": "url", "id": "fan_link", "label": "Link" },
+    { "type": "header", "content": "Player" },
+    { "type": "image_picker", "id": "player_image", "label": "Immagine Player" },
+    { "type": "text", "id": "player_title", "label": "Titolo", "default": "Player" },
+    { "type": "text", "id": "player_tagline", "label": "Sottotitolo", "default": "Come quella in campo" },
+    { "type": "text", "id": "player_button", "label": "Pulsante", "default": "Maglie versione Player" },
+    { "type": "url", "id": "player_link", "label": "Link" }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Differenza",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Caratteristica", "default": "Vestibilità" },
+        { "type": "text", "id": "fan", "label": "Fan", "default": "Regolare, comoda" },
+        { "type": "text", "id": "player", "label": "Player", "default": "Aderente, slim" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Fan vs Player",
+      "blocks": [
+        { "type": "row", "settings": { "label": "Vestibilità", "fan": "Regolare, comoda", "player": "Aderente, slim" } },
+        { "type": "row", "settings": { "label": "Tessuto", "fan": "Più spesso e resistente", "player": "Leggero e traspirante" } },
+        { "type": "row", "settings": { "label": "Stemma e logo", "fan": "Ricamati o cuciti", "player": "Termosaldati" } },
+        { "type": "row", "settings": { "label": "Taglie", "fan": "Taglia abituale", "player": "Consigliata una taglia in più" } },
+        { "type": "row", "settings": { "label": "Ideale per", "fan": "Stadio e tempo libero", "player": "Collezionisti e sport" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

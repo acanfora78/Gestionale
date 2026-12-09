@@ -1,0 +1,54 @@
+{%- assign s = section.settings -%}
+<section class="section newsletter">
+  <div class="page-width">
+    <div class="newsletter__box spotlight">
+      {% render 'pitch-lines', variant: 'box' %}
+      <div class="newsletter__content">
+        {%- if s.eyebrow != blank -%}<span class="eyebrow">{{ s.eyebrow }}</span>{%- endif -%}
+        <h2 class="h2">{{ s.title }}</h2>
+        {%- if s.text != blank -%}<div class="rte">{{ s.text }}</div>{%- endif -%}
+        {%- assign form_id = 'NewsletterForm-' | append: section.id -%}
+        {%- form 'customer', id: form_id, class: 'newsletter__form' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          {%- if form.posted_successfully? -%}
+            <p class="form-message form-message--success">{% render 'icon', name: 'check' %}{{ 'sections.newsletter.success' | t }}</p>
+          {%- else -%}
+            <div class="newsletter__fields">
+              <label for="NewsletterEmail-{{ section.id }}" class="visually-hidden">{{ 'sections.newsletter.email' | t }}</label>
+              <input id="NewsletterEmail-{{ section.id }}" type="email" name="contact[email]" class="field__input" placeholder="{{ 'sections.newsletter.email' | t }}" autocomplete="email" required>
+              <button type="submit" class="button">{{ s.button_label }}</button>
+            </div>
+            {%- if form.errors -%}
+              <p class="form-message form-message--error">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+            {%- endif -%}
+            <p class="newsletter__legal">{{ 'sections.newsletter.privacy' | t }}</p>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .newsletter__box { position: relative; padding: 3rem 1.25rem; border: 1px solid var(--c-border); border-radius: calc(var(--radius) * 1.6); background: var(--c-surface); text-align: center; }
+  @media (min-width: 750px) { .newsletter__box { padding: 4.5rem 3rem; } }
+  .newsletter__content { position: relative; z-index: 1; display: grid; gap: 1rem; justify-items: center; max-width: 40rem; margin-inline: auto; }
+  .newsletter__form { width: 100%; display: grid; gap: .75rem; margin-top: .75rem; }
+  .newsletter__fields { display: grid; gap: .6rem; }
+  @media (min-width: 600px) { .newsletter__fields { grid-template-columns: 1fr auto; } }
+  .newsletter__legal { font-size: var(--fs-xs); color: var(--c-muted); }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Occhiello", "default": "Newsletter" },
+    { "type": "text", "id": "title", "label": "Titolo", "default": "Entra nello spogliatoio" },
+    { "type": "richtext", "id": "text", "label": "Testo", "default": "<p>Nuove maglie, restock e promozioni in anteprima. Niente spam, solo calcio.</p>" },
+    { "type": "text", "id": "button_label", "label": "Testo pulsante", "default": "Iscriviti" }
+  ],
+  "presets": [{ "name": "Newsletter" }]
+}
+{% endschema %}
