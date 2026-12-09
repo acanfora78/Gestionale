@@ -1,6 +1,6 @@
 {%- if settings.free_shipping_enable and settings.free_shipping_threshold > 0 -%}
   {%- liquid
-    assign threshold = settings.free_shipping_threshold | times: 100 | times: cart.currency.rate | round
+    assign threshold = settings.free_shipping_threshold | times: 100 | round
     assign remaining = threshold | minus: cart.total_price
     assign progress = cart.total_price | times: 100.0 | divided_by: threshold
     if progress > 100

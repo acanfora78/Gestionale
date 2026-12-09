@@ -72,7 +72,8 @@ Crea un menu `main-menu` con queste voci, nell'ordine:
 7. VIP Club
 8. Basket
 9. Contattaci → pagina con template `page.contact`
-10. Traccia il tuo ordine → pagina con template `page.tracking`
+10. Traccia il tuo ordine → pagina con handle `traccia-il-tuo-ordine` e template `page.tracking`
+    (l'icona camion nell'header punta lì di default)
 11. Canotte Calcio
 
 Un menu `footer` per i link del footer e il menu `main-menu` viene usato sia nel mega menu desktop
@@ -100,13 +101,21 @@ Per il sovrapprezzo: crea un prodotto nascosto "Personalizzazione maglia" (es. 1
 carrello anche quel prodotto, collegato alla maglia (rimuovendo la maglia dal carrello viene rimossa
 anche la personalizzazione collegata).
 
-## 6. Font
+## 6. Note e limiti
+
+- La soglia di spedizione gratuita è espressa nella valuta principale del negozio.
+- La guida taglie usa la tabella del blocco "Taglie e versione" (misure di esempio da verificare
+  con il fornitore) oppure il contenuto di una pagina che selezioni.
+- Le recensioni sono blocchi vuoti da compilare solo con recensioni reali.
+- Il tracciamento apre il sito del corriere (URL modificabile in Impostazioni tema → Tracciamento ordine).
+
+## 7. Font
 
 Big Shoulders Display e Inter sono inclusi in `assets/` (SIL Open Font License 1.1, Google Fonts).
 Dal Theme Editor puoi sostituirli con qualsiasi font della libreria Shopify
 (Impostazioni tema → Tipografia → "Usa font della libreria Shopify").
 
-## 7. Comandi
+## 8. Comandi
 
 ```bash
 cd matpstore-theme

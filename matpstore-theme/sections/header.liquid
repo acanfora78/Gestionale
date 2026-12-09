@@ -1,6 +1,9 @@
 {%- liquid
   assign menu = linklists[section.settings.menu]
   assign tracking_url = settings.tracking_page | default: section.settings.tracking_link
+  if tracking_url == blank
+    assign tracking_url = routes.root_url | append: '/pages/traccia-il-tuo-ordine' | replace: '//', '/'
+  endif
 -%}
 <style>
   #shopify-section-{{ section.id }} { --logo-w: {{ section.settings.logo_width }}px; }
@@ -23,10 +26,17 @@
           {% render 'icon', name: 'menu' %}
           <span class="visually-hidden">{{ 'sections.header.menu' | t }}</span>
         </button>
-        <button type="button" class="icon-button" aria-controls="SearchModal" aria-expanded="false" data-search-open>
-          {% render 'icon', name: 'search' %}
-          <span class="visually-hidden">{{ 'sections.header.search' | t }}</span>
-        </button>
+        {%- if shop.customer_accounts_enabled -%}
+          <a
+            href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+            class="icon-button header__icon--account"
+          >
+            {% render 'icon', name: 'account' %}
+            <span class="visually-hidden">
+              {%- if customer -%}{{ 'customer.account.title' | t }}{%- else -%}{{ 'customer.login.title' | t }}{%- endif -%}
+            </span>
+          </a>
+        {%- endif -%}
       </div>
 
       {%- capture logo_link -%}
@@ -41,17 +51,10 @@
       {%- endif -%}
 
       <div class="header__icons">
-        {%- if shop.customer_accounts_enabled -%}
-          <a
-            href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
-            class="icon-button header__icon--account"
-          >
-            {% render 'icon', name: 'account' %}
-            <span class="visually-hidden">
-              {%- if customer -%}{{ 'customer.account.title' | t }}{%- else -%}{{ 'customer.login.title' | t }}{%- endif -%}
-            </span>
-          </a>
-        {%- endif -%}
+        <button type="button" class="icon-button" aria-controls="SearchModal" aria-expanded="false" data-search-open>
+          {% render 'icon', name: 'search' %}
+          <span class="visually-hidden">{{ 'sections.header.search' | t }}</span>
+        </button>
         {%- if tracking_url != blank -%}
           <a href="{{ tracking_url }}" class="icon-button">
             {% render 'icon', name: 'truck' %}
@@ -257,7 +260,7 @@
     { "type": "range", "id": "logo_width", "label": "Larghezza logo", "min": 80, "max": 300, "step": 10, "unit": "px", "default": 160 },
     { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
     { "type": "checkbox", "id": "sticky", "label": "Header fisso durante lo scroll", "default": true },
-    { "type": "url", "id": "tracking_link", "label": "Link icona camion (tracciamento)", "info": "Usato se non impostato in Impostazioni tema → Tracciamento ordine." },
+    { "type": "url", "id": "tracking_link", "label": "Link icona camion (tracciamento)", "info": "Usato se non impostato in Impostazioni tema → Tracciamento ordine. Se vuoto: /pages/traccia-il-tuo-ordine" },
     { "type": "header", "content": "Mega menu" },
     { "type": "image_picker", "id": "mega_image", "label": "Immagine promo" },
     { "type": "text", "id": "mega_text", "label": "Testo promo", "default": "Stagione 26/27" },

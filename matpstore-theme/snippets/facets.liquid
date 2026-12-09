@@ -3,7 +3,6 @@
   Parametri: results (collection o search), section_id, show_sort (boolean)
 {%- endcomment -%}
 {%- liquid
-  assign sort_by = results.sort_by | default: results.default_sort_by
   assign active_count = 0
   for filter in results.filters
     if filter.type == 'price_range'

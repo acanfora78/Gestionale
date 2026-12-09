@@ -308,7 +308,7 @@
     },
     "reset": {
       "title": "Nuova password",
-      "text": "Scegli una nuova password per {{ email }}.",
+      "text": "Scegli una nuova password per il tuo account.",
       "submit": "Salva password"
     }
   }
