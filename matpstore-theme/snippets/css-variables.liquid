@@ -1,0 +1,60 @@
+{%- liquid
+  assign heading_family = "'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif"
+  assign body_family = "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+  assign heading_weight = 900
+  if settings.use_shopify_fonts
+    assign heading_family = settings.type_heading_font.family | append: ', ' | append: settings.type_heading_font.fallback_families
+    assign body_family = settings.type_body_font.family | append: ', ' | append: settings.type_body_font.fallback_families
+    assign heading_weight = settings.type_heading_font.weight
+  endif
+  assign glow = settings.glow_intensity | divided_by: 100.0
+-%}
+<style>
+  {%- if settings.use_shopify_fonts -%}
+    {{ settings.type_heading_font | font_face: font_display: 'swap' }}
+    {{ settings.type_body_font | font_face: font_display: 'swap' }}
+    {%- assign body_bold = settings.type_body_font | font_modify: 'weight', 'bold' -%}
+    {{ body_bold | font_face: font_display: 'swap' }}
+  {%- else -%}
+    @font-face {
+      font-family: 'Big Shoulders Display';
+      src: url('{{ 'big-shoulders-display-latin.woff2' | asset_url }}') format('woff2');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Inter';
+      src: url('{{ 'inter-latin.woff2' | asset_url }}') format('woff2');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+  {%- endif -%}
+
+  :root {
+    --c-bg: {{ settings.color_background }};
+    --c-bg-rgb: {{ settings.color_background | color_extract: 'red' }}, {{ settings.color_background | color_extract: 'green' }}, {{ settings.color_background | color_extract: 'blue' }};
+    --c-surface: {{ settings.color_surface }};
+    --c-surface-2: {{ settings.color_surface | color_lighten: 4 }};
+    --c-border: {{ settings.color_border }};
+    --c-border-strong: {{ settings.color_border | color_lighten: 12 }};
+    --c-text: {{ settings.color_text }};
+    --c-text-rgb: {{ settings.color_text | color_extract: 'red' }}, {{ settings.color_text | color_extract: 'green' }}, {{ settings.color_text | color_extract: 'blue' }};
+    --c-muted: {{ settings.color_text_muted }};
+    --c-accent: {{ settings.color_accent }};
+    --c-accent-rgb: {{ settings.color_accent | color_extract: 'red' }}, {{ settings.color_accent | color_extract: 'green' }}, {{ settings.color_accent | color_extract: 'blue' }};
+    --c-on-accent: {{ settings.color_accent_text }};
+    --glow: {{ glow }};
+    --font-heading: {{ heading_family }};
+    --font-heading-weight: {{ heading_weight }};
+    --font-body: {{ body_family }};
+    --heading-scale: {{ settings.heading_scale | divided_by: 100.0 }};
+    --body-scale: {{ settings.body_scale | divided_by: 100.0 }};
+    --page-width: {{ settings.page_width }}px;
+    --radius: {{ settings.radius }}px;
+    --radius-sm: {{ settings.radius | divided_by: 2 }}px;
+    --card-ratio: {% if settings.card_image_ratio == 'square' %}1 / 1{% else %}4 / 5{% endif %};
+    --pitch-lines: {% if settings.show_pitch_lines %}1{% else %}0{% endif %};
+  }
+</style>

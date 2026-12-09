@@ -1,0 +1,155 @@
+{%- liquid
+  assign seasonal = section.settings.seasonal_enable
+  if seasonal
+    assign bg = section.settings.seasonal_bg
+    assign fg = section.settings.seasonal_fg
+    assign icon = section.settings.seasonal_icon
+  else
+    assign bg = section.settings.bg
+    assign fg = section.settings.fg
+    assign icon = section.settings.icon
+  endif
+  assign mode = section.settings.scroll_mode
+-%}
+<style>
+  #shopify-section-{{ section.id }} .announcement { --ann-bg: {{ bg }}; --ann-fg: {{ fg }}; }
+</style>
+
+{%- capture messages -%}
+  {%- if seasonal and section.settings.seasonal_text != blank -%}
+    <span class="announcement__msg">
+      {%- if icon != 'none' -%}{% render 'icon', name: icon %}{%- endif -%}
+      {%- if section.settings.seasonal_link != blank -%}
+        <a href="{{ section.settings.seasonal_link }}">{{ section.settings.seasonal_text }}</a>
+      {%- else -%}
+        {{ section.settings.seasonal_text }}
+      {%- endif -%}
+    </span>
+  {%- endif -%}
+  {%- for block in section.blocks -%}
+    <span class="announcement__msg" {{ block.shopify_attributes }}>
+      {%- if icon != 'none' -%}{% render 'icon', name: icon %}{%- endif -%}
+      {%- if block.settings.link != blank -%}
+        <a href="{{ block.settings.link }}">{{ block.settings.text }}</a>
+      {%- else -%}
+        {{ block.settings.text }}
+      {%- endif -%}
+    </span>
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- if messages != blank -%}
+  <div
+    class="announcement announcement--{{ mode }}{% if seasonal %} announcement--seasonal{% endif %}"
+    role="region"
+    aria-label="{{ 'sections.announcement.label' | t }}"
+    data-announcement
+    data-mode="{{ mode }}"
+  >
+    <div class="announcement__viewport">
+      <div class="announcement__track" data-announcement-track>
+        <div class="announcement__group">{{ messages }}</div>
+        {%- if mode != 'static' -%}
+          <div class="announcement__group" aria-hidden="true">{{ messages }}</div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .announcement { background: var(--ann-bg); color: var(--ann-fg); font-size: var(--fs-xs); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; overflow: hidden; position: relative; }
+  .announcement--seasonal { box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .08); }
+  .announcement__viewport { overflow: hidden; }
+  .announcement__track { display: flex; width: max-content; }
+  .announcement__group { display: flex; align-items: center; gap: 3rem; padding: .6rem 1.5rem; flex: none; min-height: 2.4rem; }
+  .announcement__msg { display: inline-flex; align-items: center; gap: .55rem; white-space: nowrap; }
+  .announcement__msg .icon { width: 1rem; height: 1rem; flex: none; }
+  .announcement__msg a { text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+  .announcement--static .announcement__track { width: 100%; justify-content: center; }
+  .announcement--static .announcement__group { flex-wrap: wrap; justify-content: center; white-space: normal; gap: .4rem 2rem; }
+  .announcement--static .announcement__msg { white-space: normal; text-align: center; }
+  .announcement.is-scrolling .announcement__track { animation: announcement-marquee var(--ann-duration, 30s) linear infinite; }
+  .announcement.is-scrolling:hover .announcement__track { animation-play-state: paused; }
+  .announcement:not(.is-scrolling) .announcement__group[aria-hidden] { display: none; }
+  .announcement:not(.is-scrolling) .announcement__track { width: 100%; justify-content: center; }
+  @keyframes announcement-marquee { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .announcement.is-scrolling .announcement__track { animation: none; } }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Barra annunci",
+  "class": "section-announcement",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "select",
+      "id": "scroll_mode",
+      "label": "Scorrimento testo",
+      "options": [
+        { "value": "auto", "label": "Automatico (solo se il testo è lungo)" },
+        { "value": "always", "label": "Sempre" },
+        { "value": "static", "label": "Mai" }
+      ],
+      "default": "auto"
+    },
+    { "type": "color", "id": "bg", "label": "Sfondo", "default": "#C8FF2E" },
+    { "type": "color", "id": "fg", "label": "Testo", "default": "#060B18" },
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "Icona",
+      "options": [
+        { "value": "none", "label": "Nessuna" },
+        { "value": "truck", "label": "Camion" },
+        { "value": "gift", "label": "Regalo" },
+        { "value": "tag", "label": "Etichetta" },
+        { "value": "bolt", "label": "Fulmine" },
+        { "value": "ball", "label": "Pallone" },
+        { "value": "star", "label": "Stella" },
+        { "value": "snowflake", "label": "Fiocco di neve" },
+        { "value": "trophy", "label": "Coppa" }
+      ],
+      "default": "truck"
+    },
+    { "type": "header", "content": "Tema stagionale" },
+    { "type": "checkbox", "id": "seasonal_enable", "label": "Attiva tema stagionale", "default": false, "info": "Mostra il messaggio stagionale per primo e applica i suoi colori e la sua icona." },
+    { "type": "text", "id": "seasonal_text", "label": "Messaggio stagionale", "default": "Natale 2026 · Regala la sua maglia" },
+    { "type": "url", "id": "seasonal_link", "label": "Link" },
+    { "type": "color", "id": "seasonal_bg", "label": "Sfondo stagionale", "default": "#B3122E" },
+    { "type": "color", "id": "seasonal_fg", "label": "Testo stagionale", "default": "#FFFFFF" },
+    {
+      "type": "select",
+      "id": "seasonal_icon",
+      "label": "Icona stagionale",
+      "options": [
+        { "value": "none", "label": "Nessuna" },
+        { "value": "gift", "label": "Regalo" },
+        { "value": "snowflake", "label": "Fiocco di neve" },
+        { "value": "star", "label": "Stella" },
+        { "value": "tag", "label": "Etichetta" },
+        { "value": "bolt", "label": "Fulmine" },
+        { "value": "trophy", "label": "Coppa" }
+      ],
+      "default": "gift"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "announcement",
+      "name": "Annuncio",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Testo", "default": "Spedizione gratuita sopra i 79 €" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Barra annunci",
+      "blocks": [{ "type": "announcement" }]
+    }
+  ]
+}
+{% endschema %}

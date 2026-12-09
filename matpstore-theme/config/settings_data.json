@@ -1,0 +1,26 @@
+{
+  "current": "Default",
+  "presets": {
+    "Default": {
+      "color_background": "#060B18",
+      "color_surface": "#0D1528",
+      "color_border": "#1C2742",
+      "color_text": "#EEF2FA",
+      "color_text_muted": "#9AA6C2",
+      "color_accent": "#C8FF2E",
+      "color_accent_text": "#060B18",
+      "glow_intensity": 18,
+      "show_pitch_lines": true,
+      "use_shopify_fonts": false,
+      "heading_scale": 100,
+      "body_scale": 100,
+      "page_width": 1440,
+      "radius": 10,
+      "cart_type": "drawer",
+      "free_shipping_enable": true,
+      "free_shipping_threshold": 79,
+      "tracking_url_template": "https://t.17track.net/it#nums={tracking}",
+      "whatsapp_message": "Ciao MATPSTORE, vorrei informazioni su:"
+    }
+  }
+}
