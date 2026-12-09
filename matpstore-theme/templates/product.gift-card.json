@@ -1,0 +1,68 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "show_vendor": false
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "variants": {
+          "type": "variant_picker",
+          "settings": {
+            "show_size_guide": false,
+            "version_help": ""
+          }
+        },
+        "buy": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity": true,
+            "show_dynamic_checkout": true
+          }
+        },
+        "whatsapp": {
+          "type": "whatsapp",
+          "settings": {
+            "label": "Chiedi su WhatsApp"
+          }
+        },
+        "shipping": {
+          "type": "shipping_box",
+          "settings": {
+            "line_1": "Consegna immediata via email",
+            "line_2": "Valida su tutto il catalogo",
+            "line_3": "Pagamenti sicuri e crittografati"
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {
+            "open": true
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "price",
+        "variants",
+        "buy",
+        "whatsapp",
+        "shipping",
+        "description"
+      ],
+      "settings": {
+        "sticky_atc": true
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

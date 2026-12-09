@@ -1,0 +1,45 @@
+{%- assign s = section.settings -%}
+<section class="section related" style="--cols-desktop: {{ s.columns_desktop }};">
+  <div class="page-width">
+    <div class="section-header">
+      <div class="section-header__text">
+        {%- if s.eyebrow != blank -%}<span class="eyebrow">{{ s.eyebrow }}</span>{%- endif -%}
+        <h2 class="h2">{{ s.title }}</h2>
+      </div>
+    </div>
+    <product-recommendations
+      {% if product %}data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ s.limit }}&intent=related"{% endif %}
+    >
+      {%- if recommendations.performed and recommendations.products_count > 0 -%}
+        <ul class="product-grid" role="list" data-product-grid>
+          {%- for rec in recommendations.products -%}
+            <li>{% render 'product-card', product: rec %}</li>
+          {%- endfor -%}
+        </ul>
+      {%- elsif s.fallback_collection != blank -%}
+        <ul class="product-grid" role="list" data-product-grid>
+          {%- for rec in s.fallback_collection.products limit: s.limit -%}
+            {%- unless rec.id == product.id -%}
+              <li>{% render 'product-card', product: rec %}</li>
+            {%- endunless -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </product-recommendations>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Prodotti correlati",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Occhiello", "default": "Completa il look" },
+    { "type": "text", "id": "title", "label": "Titolo", "default": "Potrebbero piacerti" },
+    { "type": "range", "id": "limit", "label": "Numero di prodotti", "min": 2, "max": 10, "step": 1, "default": 4 },
+    { "type": "range", "id": "columns_desktop", "label": "Colonne su desktop", "min": 2, "max": 5, "step": 1, "default": 4 },
+    { "type": "collection", "id": "fallback_collection", "label": "Collezione di riserva", "info": "Mostrata se Shopify non ha ancora suggerimenti" }
+  ],
+  "presets": [{ "name": "Prodotti correlati" }]
+}
+{% endschema %}

@@ -1,0 +1,126 @@
+{%- comment -%}
+  Filtri + ordinamento. Su desktop sidebar, su mobile drawer.
+  Parametri: results (collection o search), section_id, show_sort (boolean)
+{%- endcomment -%}
+{%- liquid
+  assign sort_by = results.sort_by | default: results.default_sort_by
+  assign active_count = 0
+  for filter in results.filters
+    if filter.type == 'price_range'
+      if filter.min_value.value != null or filter.max_value.value != null
+        assign active_count = active_count | plus: 1
+      endif
+    else
+      assign active_count = active_count | plus: filter.active_values.size
+    endif
+  endfor
+-%}
+<facet-filters class="facets" id="FacetsDrawer" data-section-id="{{ section_id }}" role="dialog" aria-modal="true" aria-labelledby="FacetsTitle">
+  <div class="facets__header">
+    <h2 class="facets__title" id="FacetsTitle">
+      {{ 'sections.collection.filters' | t }}
+      {%- if active_count > 0 -%}<span class="facets__count">({{ active_count }})</span>{%- endif -%}
+    </h2>
+    <button type="button" class="icon-button facets__close" data-facets-close>
+      {% render 'icon', name: 'close' %}
+      <span class="visually-hidden">{{ 'general.close' | t }}</span>
+    </button>
+  </div>
+
+  <form id="FacetsForm" class="facets__form" data-facets-form>
+    {%- if results.terms -%}
+      <input type="hidden" name="q" value="{{ results.terms | escape }}">
+      <input type="hidden" name="options[prefix]" value="last">
+    {%- endif -%}
+
+    <div class="facets__groups" data-facets-groups>
+      {%- for filter in results.filters -%}
+        {%- liquid
+          assign label_lc = filter.label | downcase
+          assign pills = false
+          if label_lc contains 'tagli' or label_lc contains 'size' or label_lc contains 'versione' or label_lc contains 'version'
+            assign pills = true
+          endif
+          assign filter_active = false
+          if filter.active_values.size > 0 or filter.min_value.value != null or filter.max_value.value != null
+            assign filter_active = true
+          endif
+        -%}
+        <details class="facet accordion" id="Facet-{{ filter.param_name | handle }}" {% if forloop.index <= 3 or filter_active %}open{% endif %}>
+          <summary>
+            <span>
+              {{ filter.label | escape }}
+              {%- if filter.active_values.size > 0 -%}<span class="facet__badge">{{ filter.active_values.size }}</span>{%- endif -%}
+            </span>
+            {% render 'icon', name: 'plus' %}
+          </summary>
+          <div class="facet__content">
+            {%- case filter.type -%}
+              {%- when 'price_range' -%}
+                {%- liquid
+                  assign currency = cart.currency.symbol
+                  assign max_range = filter.range_max | divided_by: 100.0 | ceil
+                -%}
+                <div class="facet__price">
+                  <div class="field">
+                    <label class="field__label" for="Price-min-{{ section_id }}">{{ 'sections.collection.price_from' | t }} ({{ currency }})</label>
+                    <input
+                      class="field__input"
+                      id="Price-min-{{ section_id }}"
+                      type="number"
+                      inputmode="decimal"
+                      name="{{ filter.min_value.param_name }}"
+                      {% if filter.min_value.value %}value="{{ filter.min_value.value | divided_by: 100.0 }}"{% endif %}
+                      placeholder="0"
+                      min="0"
+                      max="{{ max_range }}"
+                    >
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="Price-max-{{ section_id }}">{{ 'sections.collection.price_to' | t }} ({{ currency }})</label>
+                    <input
+                      class="field__input"
+                      id="Price-max-{{ section_id }}"
+                      type="number"
+                      inputmode="decimal"
+                      name="{{ filter.max_value.param_name }}"
+                      {% if filter.max_value.value %}value="{{ filter.max_value.value | divided_by: 100.0 }}"{% endif %}
+                      placeholder="{{ max_range }}"
+                      min="0"
+                      max="{{ max_range }}"
+                    >
+                  </div>
+                </div>
+              {%- else -%}
+                <fieldset class="facet__values{% if pills %} facet__values--pills{% endif %}">
+                  <legend class="visually-hidden">{{ filter.label | escape }}</legend>
+                  {%- for value in filter.values -%}
+                    {%- assign disabled = false -%}
+                    {%- if value.count == 0 and value.active == false -%}{%- assign disabled = true -%}{%- endif -%}
+                    <label class="facet__option{% if disabled %} is-disabled{% endif %}" for="Filter-{{ filter.param_name | handle }}-{{ forloop.index }}-{{ section_id }}">
+                      <input
+                        type="checkbox"
+                        id="Filter-{{ filter.param_name | handle }}-{{ forloop.index }}-{{ section_id }}"
+                        name="{{ value.param_name }}"
+                        value="{{ value.value }}"
+                        {% if value.active %}checked{% endif %}
+                        {% if disabled %}disabled{% endif %}
+                      >
+                      <span class="facet__label">{{ value.label | escape }}</span>
+                      {%- unless pills -%}<span class="facet__num">{{ value.count }}</span>{%- endunless -%}
+                    </label>
+                  {%- endfor -%}
+                </fieldset>
+            {%- endcase -%}
+          </div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </form>
+
+  <div class="facets__footer">
+    <a href="{{ results.url | default: routes.search_url }}{% if results.terms %}?q={{ results.terms | url_encode }}{% endif %}" class="button button--secondary" data-facets-clear>{{ 'sections.collection.clear_all' | t }}</a>
+    <button type="button" class="button" data-facets-close>{{ 'sections.collection.show_results' | t }}</button>
+  </div>
+</facet-filters>
+<div class="overlay facets__overlay" data-facets-overlay></div>

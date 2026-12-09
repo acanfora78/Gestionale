@@ -1,0 +1,60 @@
+{%- comment -%}
+  Modal guida taglie. Parametri: id (section id), block (blocco variant_picker)
+{%- endcomment -%}
+<modal-dialog class="modal" id="SizeGuide-{{ id }}" role="dialog" aria-modal="true" aria-labelledby="SizeGuideTitle-{{ id }}" aria-hidden="true">
+  <div class="modal__backdrop" data-modal-close></div>
+  <div class="modal__dialog size-guide">
+    <button type="button" class="icon-button modal__close" data-modal-close>
+      {% render 'icon', name: 'close' %}
+      <span class="visually-hidden">{{ 'general.close' | t }}</span>
+    </button>
+    <span class="eyebrow">{{ 'products.size_guide.eyebrow' | t }}</span>
+    <h2 class="h3 size-guide__title" id="SizeGuideTitle-{{ id }}">{{ 'products.product.size_guide' | t }}</h2>
+
+    {%- if block.settings.size_guide_page != blank -%}
+      <div class="rte">{{ block.settings.size_guide_page.content }}</div>
+    {%- else -%}
+      {%- assign rows = block.settings.size_rows | newline_to_br | split: '<br />' -%}
+      <div class="size-guide__table-wrap">
+        <table class="size-guide__table">
+          <thead>
+            <tr>
+              <th scope="col">{{ 'products.size_guide.size' | t }}</th>
+              <th scope="col">{{ 'products.size_guide.chest' | t }}</th>
+              <th scope="col">{{ 'products.size_guide.length' | t }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- for row in rows -%}
+              {%- assign cells = row | strip | split: '|' -%}
+              {%- if cells.size > 0 -%}
+                <tr>
+                  {%- for cell in cells -%}
+                    {%- if forloop.first -%}
+                      <th scope="row">{{ cell | strip }}</th>
+                    {%- else -%}
+                      <td>{{ cell | strip }}</td>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </tr>
+              {%- endif -%}
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </div>
+      <div class="size-guide__how">
+        <div>
+          <strong>{{ 'products.size_guide.chest' | t }}</strong>
+          <p class="text-muted">{{ 'products.size_guide.chest_how' | t }}</p>
+        </div>
+        <div>
+          <strong>{{ 'products.size_guide.length' | t }}</strong>
+          <p class="text-muted">{{ 'products.size_guide.length_how' | t }}</p>
+        </div>
+      </div>
+    {%- endif -%}
+    {%- if block.settings.size_note != blank -%}
+      <div class="rte size-guide__note">{{ block.settings.size_note }}</div>
+    {%- endif -%}
+  </div>
+</modal-dialog>

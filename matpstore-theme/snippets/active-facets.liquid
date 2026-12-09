@@ -1,0 +1,21 @@
+{%- comment -%} Filtri attivi rimovibili. Parametro: results {%- endcomment -%}
+<div class="active-facets" data-active-facets>
+  {%- for filter in results.filters -%}
+    {%- for value in filter.active_values -%}
+      <a href="{{ value.url_to_remove }}" class="chip active-facets__chip" data-facet-remove>
+        {{ value.label | escape }}
+        {% render 'icon', name: 'close' %}
+        <span class="visually-hidden">{{ 'sections.collection.remove_filter' | t }}</span>
+      </a>
+    {%- endfor -%}
+    {%- if filter.type == 'price_range' -%}
+      {%- if filter.min_value.value != null or filter.max_value.value != null -%}
+        <a href="{{ filter.url_to_remove }}" class="chip active-facets__chip" data-facet-remove>
+          {{ filter.min_value.value | default: 0 | money }} – {{ filter.max_value.value | default: filter.range_max | money }}
+          {% render 'icon', name: 'close' %}
+          <span class="visually-hidden">{{ 'sections.collection.remove_filter' | t }}</span>
+        </a>
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+</div>
