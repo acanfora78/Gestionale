@@ -1,0 +1,90 @@
+{%- assign s = section.settings -%}
+<div class="section tracking" style="--section-pt: 2.5rem; --section-pt-d: 3.5rem;">
+  <div class="page-width tracking__grid">
+    <div class="tracking__card spotlight">
+      {% render 'pitch-lines', variant: 'box' %}
+      <div class="tracking__content">
+        <span class="tracking__icon">{% render 'icon', name: 'truck' %}</span>
+        <h2 class="h3">{{ s.title }}</h2>
+        {%- if s.text != blank -%}<div class="rte">{{ s.text }}</div>{%- endif -%}
+        <form class="tracking__form" data-tracking-form data-template="{{ settings.tracking_url_template | escape }}">
+          <div class="field">
+            <label class="field__label" for="TrackingNumber">{{ 'sections.tracking.number' | t }}</label>
+            <input class="field__input" type="text" id="TrackingNumber" name="tracking" required autocomplete="off" placeholder="{{ 'sections.tracking.placeholder' | t }}">
+          </div>
+          <button type="submit" class="button button--full">{{ 'sections.tracking.submit' | t }}{% render 'icon', name: 'arrow-right' %}</button>
+          <p class="text-muted tracking__note">{{ 'sections.tracking.new_tab' | t }}</p>
+        </form>
+      </div>
+    </div>
+
+    <div class="tracking__side">
+      <div class="tracking__box">
+        <h3 class="h4">{{ 'sections.tracking.account_title' | t }}</h3>
+        <p class="text-muted">{{ 'sections.tracking.account_text' | t }}</p>
+        {%- if shop.customer_accounts_enabled -%}
+          <a href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}" class="button button--secondary">
+            {% render 'icon', name: 'account' %}{{ 'sections.tracking.account_button' | t }}
+          </a>
+        {%- endif -%}
+      </div>
+      <ol class="tracking__steps" role="list">
+        <li><span>1</span>{{ s.step_1 }}</li>
+        <li><span>2</span>{{ s.step_2 }}</li>
+        <li><span>3</span>{{ s.step_3 }}</li>
+      </ol>
+      {%- if settings.whatsapp_number != blank -%}
+        <a href="https://wa.me/{{ settings.whatsapp_number }}?text={{ 'sections.tracking.whatsapp_text' | t | url_encode }}" class="link-arrow" target="_blank" rel="noopener">
+          {% render 'icon', name: 'whatsapp' %}{{ 'sections.tracking.whatsapp' | t }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('[data-tracking-form]').forEach((form) => {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const value = form.tracking.value.trim();
+      if (!value) return;
+      const url = form.dataset.template.replace('{tracking}', encodeURIComponent(value));
+      window.open(url, '_blank', 'noopener');
+    });
+  });
+</script>
+
+{% stylesheet %}
+  .tracking__grid { display: grid; gap: 1.5rem; align-items: start; }
+  @media (min-width: 990px) { .tracking__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3rem; } }
+  .tracking__card { position: relative; padding: 2rem 1.25rem; border: 1px solid var(--c-border); border-radius: calc(var(--radius) * 1.4); background: var(--c-surface); }
+  @media (min-width: 750px) { .tracking__card { padding: 3rem; } }
+  .tracking__content { position: relative; z-index: 1; display: grid; gap: 1rem; }
+  .tracking__icon { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--accent-soft); color: var(--c-accent); box-shadow: inset 0 0 0 1px var(--accent-line); }
+  .tracking__icon .icon { width: 1.6rem; height: 1.6rem; }
+  .tracking__form { display: grid; gap: .9rem; margin-top: .5rem; }
+  .tracking__form .field__input { background: var(--c-bg); }
+  .tracking__note { font-size: var(--fs-xs); }
+  .tracking__side { display: grid; gap: 1.5rem; }
+  .tracking__box { display: grid; gap: .75rem; justify-items: start; padding: 1.5rem; border: 1px solid var(--c-border); border-radius: var(--radius); }
+  .tracking__steps { display: grid; gap: .9rem; }
+  .tracking__steps li { display: flex; gap: .9rem; align-items: flex-start; font-size: var(--fs-small); color: var(--c-muted); }
+  .tracking__steps span { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; border: 1px solid var(--accent-line); color: var(--c-accent); font-family: var(--font-heading); font-weight: 900; }
+  .tracking__side .link-arrow .icon { width: 1.2rem; color: #25d366; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Traccia ordine",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Titolo", "default": "Dov'è la mia maglia?" },
+    { "type": "richtext", "id": "text", "label": "Testo", "default": "<p>Inserisci il numero di spedizione che trovi nell'email di conferma spedizione.</p>" },
+    { "type": "paragraph", "content": "Il link del corriere si imposta in Impostazioni tema → Tracciamento ordine." },
+    { "type": "text", "id": "step_1", "label": "Passo 1", "default": "Ricevi l'email di conferma spedizione con il numero di tracking." },
+    { "type": "text", "id": "step_2", "label": "Passo 2", "default": "Inseriscilo qui sopra per vedere lo stato aggiornato." },
+    { "type": "text", "id": "step_3", "label": "Passo 3", "default": "Problemi con la consegna? Scrivici su WhatsApp." }
+  ],
+  "presets": [{ "name": "Traccia ordine" }]
+}
+{% endschema %}

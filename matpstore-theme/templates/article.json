@@ -1,0 +1,7 @@
+{
+  "sections": {
+    "main": { "type": "main-article", "settings": { "show_author": false } },
+    "newsletter": { "type": "newsletter", "settings": { "eyebrow": "Newsletter", "title": "Entra nello spogliatoio", "text": "<p>Nuove maglie, restock e promozioni in anteprima.</p>", "button_label": "Iscriviti" } }
+  },
+  "order": ["main", "newsletter"]
+}

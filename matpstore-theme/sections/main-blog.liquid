@@ -1,0 +1,40 @@
+{{ 'section-blog.css' | asset_url | stylesheet_tag }}
+<div class="page-hero spotlight">
+  {% render 'pitch-lines', variant: 'box' %}
+  <div class="page-width page-hero__inner">
+    <span class="eyebrow">{{ 'blogs.eyebrow' | t }}</span>
+    <h1 class="h1">{{ blog.title | escape }}</h1>
+    {%- if blog.all_tags.size > 0 -%}
+      <ul class="scroller blog__tags" role="list">
+        <li><a href="{{ blog.url }}" class="chip{% unless current_tags %} is-active{% endunless %}">{{ 'blogs.all' | t }}</a></li>
+        {%- for tag in blog.all_tags -%}
+          <li><a href="{{ blog.url }}/tagged/{{ tag | handleize }}" class="chip{% if current_tags contains tag %} is-active{% endif %}">{{ tag }}</a></li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</div>
+<div class="section" style="--section-pt: 2.5rem; --section-pt-d: 3.5rem;">
+  <div class="page-width">
+    {%- paginate blog.articles by section.settings.per_page -%}
+      <ul class="blog__grid" role="list">
+        {%- for article in blog.articles -%}
+          <li class="reveal">{% render 'article-card', article: article, featured: forloop.first %}</li>
+        {%- else -%}
+          <li><p class="text-muted">{{ 'blogs.empty' | t }}</p></li>
+        {%- endfor -%}
+      </ul>
+      {% render 'pagination', paginate: paginate %}
+    {%- endpaginate -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Blog",
+  "tag": "section",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "Articoli per pagina", "min": 3, "max": 24, "step": 3, "default": 9 }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,89 @@
+{%- assign s = section.settings -%}
+<div class="section contact" style="--section-pt: 2.5rem; --section-pt-d: 3.5rem;">
+  <div class="page-width contact__grid">
+    <div class="contact__info">
+      <h2 class="h3">{{ s.title }}</h2>
+      {%- if s.text != blank -%}<div class="rte">{{ s.text }}</div>{%- endif -%}
+      <ul class="contact__channels" role="list">
+        {%- if settings.whatsapp_number != blank -%}
+          <li>
+            <a href="https://wa.me/{{ settings.whatsapp_number }}?text={{ settings.whatsapp_message | url_encode }}" target="_blank" rel="noopener" class="contact__channel">
+              {% render 'icon', name: 'whatsapp' %}
+              <span><strong>WhatsApp</strong><span class="text-muted">{{ s.whatsapp_hours }}</span></span>
+            </a>
+          </li>
+        {%- endif -%}
+        {%- if settings.contact_email != blank -%}
+          <li>
+            <a href="mailto:{{ settings.contact_email }}" class="contact__channel">
+              {% render 'icon', name: 'mail' %}
+              <span><strong>{{ 'sections.contact.email' | t }}</strong><span class="text-muted">{{ settings.contact_email }}</span></span>
+            </a>
+          </li>
+        {%- endif -%}
+      </ul>
+      {% render 'social-icons' %}
+    </div>
+
+    <div class="contact__form-wrap">
+      {%- form 'contact', id: 'ContactForm', class: 'contact__form' -%}
+        {%- if form.posted_successfully? -%}
+          <p class="form-message form-message--success" tabindex="-1" autofocus>{% render 'icon', name: 'check' %}{{ 'sections.contact.success' | t }}</p>
+        {%- elsif form.errors -%}
+          <div class="form-message form-message--error" role="alert">{{ form.errors | default_errors }}</div>
+        {%- endif -%}
+        <div class="form-grid form-grid--2">
+          <div class="field">
+            <label class="field__label" for="ContactName">{{ 'sections.contact.name' | t }}</label>
+            <input class="field__input" type="text" id="ContactName" name="contact[{{ 'sections.contact.name' | t }}]" value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}" autocomplete="name">
+          </div>
+          <div class="field">
+            <label class="field__label" for="ContactEmail">{{ 'sections.contact.email' | t }} *</label>
+            <input class="field__input" type="email" id="ContactEmail" name="contact[email]" value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}" autocomplete="email" required aria-required="true">
+          </div>
+          <div class="field">
+            <label class="field__label" for="ContactPhone">{{ 'sections.contact.phone' | t }}</label>
+            <input class="field__input" type="tel" id="ContactPhone" name="contact[{{ 'sections.contact.phone' | t }}]" value="{{ form.phone }}" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label class="field__label" for="ContactOrder">{{ 'sections.contact.order' | t }}</label>
+            <input class="field__input" type="text" id="ContactOrder" name="contact[{{ 'sections.contact.order' | t }}]" placeholder="#1001">
+          </div>
+        </div>
+        <div class="field">
+          <label class="field__label" for="ContactBody">{{ 'sections.contact.message' | t }} *</label>
+          <textarea class="field__input" id="ContactBody" name="contact[body]" required aria-required="true">{{ form.body }}</textarea>
+        </div>
+        <button type="submit" class="button">{{ 'sections.contact.send' | t }}{% render 'icon', name: 'arrow-right' %}</button>
+      {%- endform -%}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .contact__grid { display: grid; gap: 2.5rem; }
+  @media (min-width: 990px) { .contact__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 5rem; } }
+  .contact__info { display: grid; gap: 1.25rem; align-content: start; }
+  .contact__channels { display: grid; gap: .6rem; }
+  .contact__channel { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.1rem; border: 1px solid var(--c-border); border-radius: var(--radius); background: var(--c-surface); transition: border-color var(--t-fast); }
+  .contact__channel:hover { border-color: var(--c-accent); }
+  .contact__channel .icon { width: 1.5rem; height: 1.5rem; color: var(--c-accent); flex: none; }
+  .contact__channel > span { display: grid; font-size: var(--fs-small); }
+  .contact__form { display: grid; gap: 1rem; padding: 1.5rem; border: 1px solid var(--c-border); border-radius: calc(var(--radius) * 1.2); background: var(--c-surface); }
+  @media (min-width: 750px) { .contact__form { padding: 2.25rem; } }
+  .contact__form .field__input { background: var(--c-bg); }
+  .contact__form .button { justify-self: start; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Modulo contatti",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Titolo", "default": "Scrivici" },
+    { "type": "richtext", "id": "text", "label": "Testo", "default": "<p>Domande su taglie, personalizzazioni o un ordine? Compila il modulo o scrivici su WhatsApp.</p>" },
+    { "type": "text", "id": "whatsapp_hours", "label": "Orari WhatsApp", "default": "Lun – Sab" }
+  ],
+  "presets": [{ "name": "Modulo contatti" }]
+}
+{% endschema %}

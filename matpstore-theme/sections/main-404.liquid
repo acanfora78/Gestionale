@@ -1,0 +1,32 @@
+<section class="not-found spotlight">
+  {% render 'pitch-lines', variant: 'center' %}
+  <div class="page-width not-found__inner">
+    <p class="not-found__score" aria-hidden="true">4<span>0</span>4</p>
+    <h1 class="h2">{{ section.settings.title }}</h1>
+    <p class="text-muted">{{ section.settings.text }}</p>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="not-found__search">
+      <label for="NotFoundSearch" class="visually-hidden">{{ 'sections.search.placeholder' | t }}</label>
+      <input id="NotFoundSearch" type="search" name="q" class="field__input" placeholder="{{ 'sections.search.placeholder' | t }}">
+      <button type="submit" class="button">{% render 'icon', name: 'search' %}<span class="visually-hidden">{{ 'sections.search.submit' | t }}</span></button>
+    </form>
+    <a href="{{ routes.root_url }}" class="link-arrow">{{ 'general.back_home' | t }}{% render 'icon', name: 'arrow-right' %}</a>
+  </div>
+</section>
+
+{% stylesheet %}
+  .not-found { position: relative; min-height: 70vh; display: grid; place-items: center; text-align: center; padding-block: 5rem; }
+  .not-found__inner { position: relative; z-index: 1; display: grid; justify-items: center; gap: 1.25rem; max-width: 40rem; }
+  .not-found__score { font-family: var(--font-heading); font-weight: 900; font-size: clamp(8rem, 34vw, 16rem); line-height: .8; letter-spacing: .02em; color: transparent; -webkit-text-stroke: 2px var(--c-border-strong); }
+  .not-found__score span { color: var(--c-accent); -webkit-text-stroke: 0; text-shadow: 0 0 50px rgba(var(--c-accent-rgb), .45); }
+  .not-found__search { display: flex; gap: .6rem; width: 100%; max-width: 28rem; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Pagina 404",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Titolo", "default": "Fuorigioco" },
+    { "type": "text", "id": "text", "label": "Testo", "default": "La pagina che cerchi non è in campo. Prova con la ricerca o torna alla home." }
+  ]
+}
+{% endschema %}

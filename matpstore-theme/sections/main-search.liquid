@@ -1,0 +1,118 @@
+{{ 'section-collection.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
+{%- assign s = section.settings -%}
+<div class="page-hero spotlight">
+  {% render 'pitch-lines', variant: 'box' %}
+  <div class="page-width page-hero__inner">
+    <span class="eyebrow">{{ 'sections.search.title' | t }}</span>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search-page__form">
+      <label for="SearchPageInput" class="visually-hidden">{{ 'sections.search.placeholder' | t }}</label>
+      <input id="SearchPageInput" class="field__input search-page__input" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'sections.search.placeholder' | t }}">
+      <input type="hidden" name="options[prefix]" value="last">
+      <button type="submit" class="button">{% render 'icon', name: 'search' %}<span class="visually-hidden">{{ 'sections.search.submit' | t }}</span></button>
+    </form>
+    {%- if search.performed -%}
+      <p class="text-muted">{{ 'sections.search.results_count' | t: count: search.results_count, terms: search.terms }}</p>
+    {%- endif -%}
+  </div>
+</div>
+
+<div class="section collection" style="--cols-desktop: 4; --section-pt: 1.5rem; --section-pt-d: 2.5rem;">
+  <div class="page-width">
+    {%- if search.performed -%}
+      {%- paginate search.results by s.per_page -%}
+        <div class="collection__toolbar">
+          {%- if search.filters.size > 0 -%}
+            <button type="button" class="button button--secondary button--small collection__filter-toggle" data-facets-open aria-controls="FacetsDrawer">
+              {% render 'icon', name: 'filter' %}{{ 'sections.collection.filters' | t }}
+            </button>
+          {%- endif -%}
+          <p class="collection__count text-muted" data-facets-count>{{ 'sections.search.results_count' | t: count: search.results_count, terms: search.terms }}</p>
+          <div class="collection__sort">
+            <label for="SortBy" class="collection__sort-label">{{ 'sections.collection.sort_by' | t }}</label>
+            <div class="select">
+              <select name="sort_by" id="SortBy" class="select__select" form="FacetsForm" data-sort>
+                {%- assign sort_by = search.sort_by | default: search.default_sort_by -%}
+                {%- for option in search.sort_options -%}
+                  <option value="{{ option.value | escape }}" {% if option.value == sort_by %}selected{% endif %}>{{ option.name | escape }}</option>
+                {%- endfor -%}
+              </select>
+              {% render 'icon', name: 'chevron-down' %}
+            </div>
+          </div>
+        </div>
+        <div class="collection__layout{% if search.filters.size == 0 %} collection__layout--full{% endif %}">
+          {%- if search.filters.size > 0 -%}
+            {% render 'facets', results: search, section_id: section.id %}
+          {%- else -%}
+            <form id="FacetsForm" data-facets-form hidden>
+              <input type="hidden" name="q" value="{{ search.terms | escape }}">
+              <input type="hidden" name="options[prefix]" value="last">
+            </form>
+          {%- endif -%}
+          <div class="collection__results" data-facets-results>
+            {% render 'active-facets', results: search %}
+            {%- if search.results_count == 0 -%}
+              <div class="collection__empty">
+                <p class="h3">{{ 'sections.search.no_results' | t: terms: search.terms }}</p>
+                <a href="{{ routes.all_products_collection_url }}" class="button button--secondary">{{ 'sections.cart.continue' | t }}</a>
+              </div>
+            {%- else -%}
+              <ul class="product-grid" role="list" data-product-grid>
+                {%- for item in search.results -%}
+                  <li>
+                    {%- case item.object_type -%}
+                      {%- when 'product' -%}
+                        {% render 'product-card', product: item %}
+                      {%- when 'article' -%}
+                        <a href="{{ item.url }}" class="search-result card">
+                          <span class="card__media">
+                            {%- if item.image -%}{{ item.image | image_url: width: 600 | image_tag: loading: 'lazy', alt: '' }}{%- else -%}{{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}{%- endif -%}
+                          </span>
+                          <span class="card__title">{{ item.title | escape }}</span>
+                        </a>
+                      {%- when 'page' -%}
+                        <a href="{{ item.url }}" class="search-result search-result--page">
+                          <span class="eyebrow">{{ 'sections.search.page' | t }}</span>
+                          <span class="h4">{{ item.title | escape }}</span>
+                        </a>
+                    {%- endcase -%}
+                  </li>
+                {%- endfor -%}
+              </ul>
+              {% render 'pagination', paginate: paginate %}
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endpaginate -%}
+    {%- else -%}
+      {%- if s.collection != blank -%}
+        <h2 class="h3" style="margin-bottom:1.5rem">{{ 'sections.search.popular' | t }}</h2>
+        <ul class="product-grid" role="list">
+          {%- for product in s.collection.products limit: 8 -%}
+            <li>{% render 'product-card', product: product %}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .search-page__form { display: flex; gap: .6rem; max-width: 46rem; }
+  .search-page__input { font-size: 1.15rem; min-height: 3.5rem; }
+  .search-page__form .button { min-height: 3.5rem; }
+  .search-result--page { display: grid; gap: .5rem; align-content: end; height: 100%; min-height: 180px; padding: 1.25rem; border: 1px solid var(--c-border); border-radius: var(--radius); background: var(--c-surface); transition: border-color var(--t); }
+  .search-result--page:hover { border-color: var(--c-accent); }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Risultati ricerca",
+  "tag": "section",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "Risultati per pagina", "min": 8, "max": 48, "step": 4, "default": 24 },
+    { "type": "collection", "id": "collection", "label": "Prodotti suggeriti prima della ricerca" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": { "type": "main-page", "settings": {} },
+    "tracking": { "type": "order-tracking", "settings": {} },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": { "type": "question", "settings": { "question": "Quando ricevo il numero di spedizione?", "answer": "<p>Ti inviamo il numero di spedizione via email appena il pacco viene affidato al corriere.</p>" } },
+        "q2": { "type": "question", "settings": { "question": "Il tracking non si aggiorna, cosa faccio?", "answer": "<p>A volte il corriere impiega qualche ora a registrare il pacco. Se dopo un giorno non vedi aggiornamenti scrivici su WhatsApp.</p>" } }
+      },
+      "block_order": ["q1", "q2"],
+      "settings": { "eyebrow": "Spedizioni", "title": "Domande sulla consegna", "show_whatsapp": true, "open_first": false }
+    }
+  },
+  "order": ["main", "tracking", "faq"]
+}
