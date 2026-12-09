@@ -1,0 +1,90 @@
+{{ 'component-cart.css' | asset_url | stylesheet_tag }}
+
+<div class="section" data-main-cart data-section-id="{{ section.id }}">
+  <div class="page-width">
+    <div class="section-header">
+      <div class="section-header__text">
+        <span class="eyebrow">{{ 'sections.cart.eyebrow' | t }}</span>
+        {%- assign cart_title = 'sections.cart.title' | t -%}
+        <h1 class="h2">{{ section.settings.title | default: cart_title }}</h1>
+      </div>
+      {%- if cart.item_count > 0 -%}
+        <a href="{{ settings.cart_empty_collection.url | default: routes.all_products_collection_url }}" class="link-arrow">
+          {{- 'sections.cart.continue' | t -}}
+          {% render 'icon', name: 'arrow-right' %}
+        </a>
+      {%- endif -%}
+    </div>
+
+    {%- if cart.item_count > 0 -%}
+      <div class="cart-page">
+        <div>
+          {% render 'free-shipping-bar' %}
+          <cart-items>
+            {% render 'cart-items' %}
+          </cart-items>
+        </div>
+
+        <aside class="cart-page__summary" aria-label="{{ 'sections.cart.summary' | t }}">
+          <h2 class="h4">{{ 'sections.cart.summary' | t }}</h2>
+          {%- for discount in cart.cart_level_discount_applications -%}
+            <p class="cart-summary__row text-muted">
+              <span>{% render 'icon', name: 'tag' %}{{ discount.title }}</span>
+              <span>-{{ discount.total_allocated_amount | money }}</span>
+            </p>
+          {%- endfor -%}
+          <p class="cart-summary__row cart-summary__total">
+            <span>{{ 'sections.cart.subtotal' | t }}</span>
+            <span>{{ cart.total_price | money_with_currency }}</span>
+          </p>
+          <p class="cart-summary__note">{{ 'sections.cart.taxes_shipping' | t }}</p>
+
+          <form action="{{ routes.cart_url }}" method="post" id="CartPageForm">
+            {%- if settings.cart_show_note -%}
+              <details class="cart-note">
+                <summary>{{ 'sections.cart.note' | t }}</summary>
+                <label for="CartNote" class="visually-hidden">{{ 'sections.cart.note' | t }}</label>
+                <textarea id="CartNote" name="note" class="field__input">{{ cart.note }}</textarea>
+              </details>
+            {%- endif -%}
+            <button type="submit" name="checkout" class="button button--full" style="margin-top:1rem">
+              {% render 'icon', name: 'lock' %}
+              {{ 'sections.cart.checkout' | t }}
+            </button>
+          </form>
+          {%- if additional_checkout_buttons and section.settings.show_dynamic_checkout -%}
+            <div class="additional-checkout-buttons">{{ content_for_additional_checkout_buttons }}</div>
+          {%- endif -%}
+          <ul class="cart-page__trust" role="list">
+            <li>{% render 'icon', name: 'shield' %}{{ 'sections.cart.trust_secure' | t }}</li>
+            <li>{% render 'icon', name: 'return' %}{{ 'sections.cart.trust_returns' | t }}</li>
+            {%- if settings.whatsapp_number != blank -%}
+              <li>{% render 'icon', name: 'whatsapp' %}<a class="link" href="https://wa.me/{{ settings.whatsapp_number }}" target="_blank" rel="noopener">{{ 'sections.cart.trust_whatsapp' | t }}</a></li>
+            {%- endif -%}
+          </ul>
+          {% render 'payment-icons' %}
+        </aside>
+      </div>
+    {%- else -%}
+      <div class="cart-page__empty">
+        {% render 'icon', name: 'shirt', class: 'cart-empty__icon' %}
+        <p class="h3">{{ 'sections.cart.empty' | t }}</p>
+        <p class="text-muted">{{ 'sections.cart.empty_text' | t }}</p>
+        <a href="{{ settings.cart_empty_collection.url | default: routes.all_products_collection_url }}" class="button">{{ 'sections.cart.continue' | t }}</a>
+        {%- if shop.customer_accounts_enabled and customer == null -%}
+          <p class="text-muted">{{ 'sections.cart.login_html' | t: link: routes.account_login_url }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Carrello",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Titolo" },
+    { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Mostra pulsanti di pagamento rapido", "default": true }
+  ]
+}
+{% endschema %}

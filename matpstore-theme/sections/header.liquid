@@ -1,0 +1,267 @@
+{%- liquid
+  assign menu = linklists[section.settings.menu]
+  assign tracking_url = settings.tracking_page | default: section.settings.tracking_link
+-%}
+<style>
+  #shopify-section-{{ section.id }} { --logo-w: {{ section.settings.logo_width }}px; }
+  {%- unless section.settings.sticky -%}
+    .section-header-wrapper { position: relative; }
+  {%- endunless -%}
+</style>
+
+<header-component class="header-wrapper" data-header>
+  <div class="page-width">
+    <div class="header">
+      <div class="header__left">
+        <button
+          type="button"
+          class="icon-button header__menu-toggle"
+          aria-controls="MenuDrawer"
+          aria-expanded="false"
+          data-menu-open
+        >
+          {% render 'icon', name: 'menu' %}
+          <span class="visually-hidden">{{ 'sections.header.menu' | t }}</span>
+        </button>
+        <button type="button" class="icon-button" aria-controls="SearchModal" aria-expanded="false" data-search-open>
+          {% render 'icon', name: 'search' %}
+          <span class="visually-hidden">{{ 'sections.header.search' | t }}</span>
+        </button>
+      </div>
+
+      {%- capture logo_link -%}
+        <a href="{{ routes.root_url }}" class="logo">
+          {% render 'logo', logo: section.settings.logo, logo_width: section.settings.logo_width %}
+        </a>
+      {%- endcapture -%}
+      {%- if request.page_type == 'index' -%}
+        <h1 class="header__logo">{{ logo_link }}</h1>
+      {%- else -%}
+        <div class="header__logo">{{ logo_link }}</div>
+      {%- endif -%}
+
+      <div class="header__icons">
+        {%- if shop.customer_accounts_enabled -%}
+          <a
+            href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+            class="icon-button header__icon--account"
+          >
+            {% render 'icon', name: 'account' %}
+            <span class="visually-hidden">
+              {%- if customer -%}{{ 'customer.account.title' | t }}{%- else -%}{{ 'customer.login.title' | t }}{%- endif -%}
+            </span>
+          </a>
+        {%- endif -%}
+        {%- if tracking_url != blank -%}
+          <a href="{{ tracking_url }}" class="icon-button">
+            {% render 'icon', name: 'truck' %}
+            <span class="visually-hidden">{{ 'sections.header.tracking' | t }}</span>
+          </a>
+        {%- endif -%}
+        <a href="{{ routes.cart_url }}" class="icon-button" id="cart-icon-bubble" data-cart-open>
+          {% render 'cart-icon-bubble' %}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  {%- if menu.links.size > 0 -%}
+    <nav class="header-nav" aria-label="{{ 'sections.header.menu' | t }}">
+      <div class="page-width">
+        <ul class="header-nav__list" role="list">
+          {%- for link in menu.links -%}
+            <li class="header-nav__item" {% if link.links.size > 0 %}data-mega{% endif %}>
+              {%- if link.links.size > 0 -%}
+                <button
+                  type="button"
+                  class="header-nav__link"
+                  aria-expanded="false"
+                  aria-controls="Mega-{{ section.id }}-{{ forloop.index }}"
+                  data-mega-toggle
+                >
+                  {{ link.title | escape }}
+                  {% render 'icon', name: 'chevron-down' %}
+                </button>
+                <div class="mega" id="Mega-{{ section.id }}-{{ forloop.index }}">
+                  <div class="page-width mega__inner">
+                    <ul class="mega__links" role="list">
+                      {%- for child in link.links -%}
+                        <li>
+                          <a href="{{ child.url }}" class="mega__heading" {% if child.current %}aria-current="page"{% endif %}>
+                            {{ child.title | escape }}
+                          </a>
+                          {%- if child.links.size > 0 -%}
+                            <ul class="mega__sublist" role="list">
+                              {%- for grandchild in child.links -%}
+                                <li><a href="{{ grandchild.url }}" class="mega__sublink">{{ grandchild.title | escape }}</a></li>
+                              {%- endfor -%}
+                            </ul>
+                          {%- endif -%}
+                        </li>
+                      {%- endfor -%}
+                      <li>
+                        <a href="{{ link.url }}" class="link-arrow">
+                          {{- 'sections.header.view_all' | t: title: link.title -}}
+                          {% render 'icon', name: 'arrow-right' %}
+                        </a>
+                      </li>
+                    </ul>
+                    {%- if section.settings.mega_image != blank or section.settings.mega_text != blank -%}
+                      <a href="{{ section.settings.mega_link | default: link.url }}" class="mega__promo">
+                        {%- if section.settings.mega_image != blank -%}
+                          {{ section.settings.mega_image | image_url: width: 640 | image_tag: loading: 'lazy', widths: '320, 480, 640', sizes: '320px', alt: '' }}
+                        {%- endif -%}
+                        <span class="mega__promo-text">{{ section.settings.mega_text }}</span>
+                      </a>
+                    {%- endif -%}
+                  </div>
+                </div>
+              {%- else -%}
+                <a href="{{ link.url }}" class="header-nav__link" {% if link.current %}aria-current="page"{% endif %}>
+                  {{- link.title | escape -}}
+                </a>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    </nav>
+  {%- endif -%}
+</header-component>
+
+{%- comment -%} Menu mobile a tutto schermo {%- endcomment -%}
+<menu-drawer class="menu-drawer" id="MenuDrawer" role="dialog" aria-modal="true" aria-label="{{ 'sections.header.menu' | t }}">
+  {% render 'pitch-lines', variant: 'center' %}
+  <div class="menu-drawer__top">
+    <a href="{{ routes.root_url }}" class="logo">
+      {% render 'logo', logo: section.settings.logo, logo_width: section.settings.logo_width %}
+    </a>
+    <button type="button" class="icon-button" data-menu-close>
+      {% render 'icon', name: 'close' %}
+      <span class="visually-hidden">{{ 'general.close' | t }}</span>
+    </button>
+  </div>
+  <div class="menu-drawer__panels" data-panels>
+    <div class="menu-drawer__panel menu-drawer__panel--root">
+      <ul class="menu-drawer__list" role="list">
+        {%- for link in menu.links -%}
+          <li>
+            {%- if link.links.size > 0 -%}
+              <button
+                type="button"
+                class="menu-drawer__link"
+                aria-expanded="false"
+                aria-controls="MenuPanel-{{ forloop.index }}"
+                data-submenu-open="MenuPanel-{{ forloop.index }}"
+              >
+                {{ link.title | escape }}
+                {% render 'icon', name: 'chevron-right' %}
+              </button>
+            {%- else -%}
+              <a href="{{ link.url }}" class="menu-drawer__link" {% if link.current %}aria-current="page"{% endif %}>
+                {{- link.title | escape -}}
+              </a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+      <div class="menu-drawer__footer">
+        <div class="menu-drawer__utility">
+          {%- if shop.customer_accounts_enabled -%}
+            <a href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}">
+              {% render 'icon', name: 'account' %}
+              {%- if customer -%}{{ 'customer.account.title' | t }}{%- else -%}{{ 'customer.login.title' | t }}{%- endif -%}
+            </a>
+          {%- endif -%}
+          {%- if tracking_url != blank -%}
+            <a href="{{ tracking_url }}">{% render 'icon', name: 'truck' %}{{ 'sections.header.tracking' | t }}</a>
+          {%- endif -%}
+          {%- if settings.whatsapp_number != blank -%}
+            <a href="https://wa.me/{{ settings.whatsapp_number }}" target="_blank" rel="noopener">
+              {%- render 'icon', name: 'whatsapp' -%}
+              WhatsApp
+            </a>
+          {%- endif -%}
+        </div>
+        {% render 'social-icons' %}
+      </div>
+    </div>
+
+    {%- for link in menu.links -%}
+      {%- if link.links.size > 0 -%}
+        <div class="menu-drawer__panel menu-drawer__panel--sub" id="MenuPanel-{{ forloop.index }}" data-submenu>
+          <button type="button" class="menu-drawer__back" data-submenu-close>
+            {% render 'icon', name: 'chevron-left' %}
+            {{ 'sections.header.back' | t }}
+          </button>
+          <p class="menu-drawer__subtitle">{{ link.title | escape }}</p>
+          <ul class="menu-drawer__list" role="list">
+            {%- for child in link.links -%}
+              <li>
+                <a href="{{ child.url }}" class="menu-drawer__link" {% if child.current %}aria-current="page"{% endif %}>
+                  {{- child.title | escape -}}
+                </a>
+              </li>
+            {%- endfor -%}
+            <li>
+              <a href="{{ link.url }}" class="menu-drawer__link">
+                {{- 'sections.header.view_all_short' | t -}}
+                {% render 'icon', name: 'arrow-right' %}
+              </a>
+            </li>
+          </ul>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</menu-drawer>
+
+{%- comment -%} Ricerca predittiva {%- endcomment -%}
+<predictive-search class="search-modal" id="SearchModal" role="dialog" aria-modal="true" aria-label="{{ 'sections.header.search' | t }}">
+  <div class="page-width">
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search-modal__form">
+      {% render 'icon', name: 'search', class: 'text-accent' %}
+      <label for="SearchInput-{{ section.id }}" class="visually-hidden">{{ 'sections.search.placeholder' | t }}</label>
+      <input
+        id="SearchInput-{{ section.id }}"
+        class="search-modal__input"
+        type="search"
+        name="q"
+        placeholder="{{ 'sections.search.placeholder' | t }}"
+        autocomplete="off"
+        role="combobox"
+        aria-expanded="false"
+        aria-controls="PredictiveResults"
+        aria-autocomplete="list"
+        data-search-input
+      >
+      <input type="hidden" name="options[prefix]" value="last">
+      <button type="button" class="icon-button" data-search-close>
+        {% render 'icon', name: 'close' %}
+        <span class="visually-hidden">{{ 'general.close' | t }}</span>
+      </button>
+    </form>
+    <div class="predictive-search" id="PredictiveResults" data-search-results aria-live="polite"></div>
+  </div>
+</predictive-search>
+<div class="overlay" data-search-overlay></div>
+
+<script src="{{ 'predictive-search.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header-wrapper",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Se vuoto viene mostrato il logotipo testuale MATPSTORE." },
+    { "type": "range", "id": "logo_width", "label": "Larghezza logo", "min": 80, "max": 300, "step": 10, "unit": "px", "default": 160 },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "checkbox", "id": "sticky", "label": "Header fisso durante lo scroll", "default": true },
+    { "type": "url", "id": "tracking_link", "label": "Link icona camion (tracciamento)", "info": "Usato se non impostato in Impostazioni tema → Tracciamento ordine." },
+    { "type": "header", "content": "Mega menu" },
+    { "type": "image_picker", "id": "mega_image", "label": "Immagine promo" },
+    { "type": "text", "id": "mega_text", "label": "Testo promo", "default": "Stagione 26/27" },
+    { "type": "url", "id": "mega_link", "label": "Link promo" }
+  ]
+}
+{% endschema %}

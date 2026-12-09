@@ -1,0 +1,51 @@
+<cart-drawer class="drawer{% if cart.item_count == 0 %} is-empty{% endif %}" id="CartDrawer" role="dialog" aria-modal="true" aria-labelledby="CartDrawerTitle" tabindex="-1">
+  <div class="drawer__header">
+    <h2 class="drawer__title" id="CartDrawerTitle">
+      {{ 'sections.cart.title' | t }}
+      {%- if cart.item_count > 0 -%}<span class="cart-drawer__count">({{ cart.item_count }})</span>{%- endif -%}
+    </h2>
+    <button type="button" class="icon-button" data-drawer-close>
+      {% render 'icon', name: 'close' %}
+      <span class="visually-hidden">{{ 'general.close' | t }}</span>
+    </button>
+  </div>
+
+  {%- if cart.item_count > 0 -%}
+    <div class="drawer__body">
+      {% render 'free-shipping-bar' %}
+      <cart-items data-section="cart-drawer">
+        {% render 'cart-items' %}
+      </cart-items>
+    </div>
+    <div class="drawer__footer">
+      {%- for discount in cart.cart_level_discount_applications -%}
+        <p class="cart-summary__row text-muted">
+          <span>{% render 'icon', name: 'tag' %}{{ discount.title }}</span>
+          <span>-{{ discount.total_allocated_amount | money }}</span>
+        </p>
+      {%- endfor -%}
+      <p class="cart-summary__row cart-summary__total">
+        <span>{{ 'sections.cart.subtotal' | t }}</span>
+        <span>{{ cart.total_price | money_with_currency }}</span>
+      </p>
+      <p class="cart-summary__note text-muted">{{ 'sections.cart.taxes_shipping' | t }}</p>
+      <form action="{{ routes.cart_url }}" method="post" class="cart-drawer__form">
+        <button type="submit" name="checkout" class="button button--full">
+          {% render 'icon', name: 'lock' %}
+          {{ 'sections.cart.checkout' | t }}
+        </button>
+      </form>
+      <a href="{{ routes.cart_url }}" class="link center cart-drawer__view">{{ 'sections.cart.view_cart' | t }}</a>
+    </div>
+  {%- else -%}
+    <div class="drawer__body cart-empty">
+      {% render 'icon', name: 'shirt', class: 'cart-empty__icon' %}
+      <p class="h3">{{ 'sections.cart.empty' | t }}</p>
+      <p class="text-muted">{{ 'sections.cart.empty_text' | t }}</p>
+      <a href="{{ settings.cart_empty_collection.url | default: routes.all_products_collection_url }}" class="button">
+        {{ 'sections.cart.continue' | t }}
+      </a>
+    </div>
+  {%- endif -%}
+</cart-drawer>
+<div class="overlay" data-cart-overlay></div>

@@ -1,0 +1,87 @@
+{%- if section.settings.enable -%}
+  {{ 'section-promo-popup.css' | asset_url | stylesheet_tag }}
+
+  <promo-popup
+    class="promo"
+    data-delay="{{ section.settings.auto_open_delay }}"
+    data-key="matp-promo-{{ section.settings.discount_code | handle | default: 'popup' }}"
+    hidden
+  >
+    <div class="promo__trigger">
+      <button type="button" class="promo__button" data-promo-open aria-haspopup="dialog" aria-controls="PromoPopup">
+        {% render 'icon', name: 'tag' %}
+        <span>{{ section.settings.button_label }}</span>
+      </button>
+      <button type="button" class="promo__dismiss" data-promo-dismiss>
+        {% render 'icon', name: 'close' %}
+        <span class="visually-hidden">{{ 'sections.promo.dismiss' | t }}</span>
+      </button>
+    </div>
+
+    <modal-dialog class="modal promo__modal" id="PromoPopup" role="dialog" aria-modal="true" aria-labelledby="PromoPopupTitle" aria-hidden="true">
+      <div class="modal__backdrop" data-modal-close></div>
+      <div class="modal__dialog promo__dialog spotlight">
+        {% render 'pitch-lines', variant: 'box' %}
+        <button type="button" class="icon-button modal__close" data-modal-close>
+          {% render 'icon', name: 'close' %}
+          <span class="visually-hidden">{{ 'general.close' | t }}</span>
+        </button>
+        {%- if section.settings.image != blank -%}
+          <div class="promo__media">
+            {{ section.settings.image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '400, 600, 800', sizes: '(min-width: 750px) 300px, 100vw', alt: '' }}
+          </div>
+        {%- endif -%}
+        <div class="promo__content">
+          <span class="eyebrow">{{ section.settings.eyebrow }}</span>
+          <h2 class="h2 promo__title" id="PromoPopupTitle">{{ section.settings.title }}</h2>
+          <div class="rte">{{ section.settings.text }}</div>
+
+          {%- form 'customer', id: 'PromoPopupForm', class: 'promo__form' -%}
+            <input type="hidden" name="contact[tags]" value="newsletter,popup-sconto">
+            {%- if form.posted_successfully? -%}
+              <div class="promo__success" data-promo-success>
+                <p class="form-message form-message--success">{% render 'icon', name: 'check' %}{{ 'sections.promo.success' | t }}</p>
+                {%- if section.settings.discount_code != blank -%}
+                  <div class="promo__code">
+                    <span class="promo__code-value" data-promo-code>{{ section.settings.discount_code }}</span>
+                    <button type="button" class="button button--small" data-promo-copy data-copied="{{ 'sections.promo.copied' | t }}">{{ 'sections.promo.copy' | t }}</button>
+                  </div>
+                {%- endif -%}
+              </div>
+            {%- else -%}
+              {%- if form.errors -%}
+                <p class="form-message form-message--error">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+              {%- endif -%}
+              <div class="field">
+                <label class="visually-hidden" for="PromoEmail">{{ 'sections.newsletter.email' | t }}</label>
+                <input id="PromoEmail" type="email" name="contact[email]" class="field__input" placeholder="{{ 'sections.newsletter.email' | t }}" autocomplete="email" required>
+              </div>
+              <button type="submit" class="button button--full">{{ section.settings.submit_label }}</button>
+              <p class="promo__legal text-muted">{{ 'sections.newsletter.privacy' | t }}</p>
+            {%- endif -%}
+          {%- endform -%}
+        </div>
+      </div>
+    </modal-dialog>
+  </promo-popup>
+
+  <script src="{{ 'promo-popup.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Popup sconto",
+  "settings": [
+    { "type": "checkbox", "id": "enable", "label": "Attiva pulsante e popup", "default": true },
+    { "type": "paragraph", "content": "Il pulsante flottante compare in basso a sinistra. Se il cliente lo chiude non viene più mostrato nella stessa sessione." },
+    { "type": "text", "id": "button_label", "label": "Testo pulsante", "default": "10% di sconto" },
+    { "type": "range", "id": "auto_open_delay", "label": "Apri automaticamente dopo", "min": 0, "max": 60, "step": 5, "unit": "s", "default": 0, "info": "0 = solo al clic. L'apertura automatica avviene una sola volta per sessione." },
+    { "type": "image_picker", "id": "image", "label": "Immagine" },
+    { "type": "text", "id": "eyebrow", "label": "Occhiello", "default": "Primo ordine" },
+    { "type": "text", "id": "title", "label": "Titolo", "default": "10% sulla tua prima maglia" },
+    { "type": "richtext", "id": "text", "label": "Testo", "default": "<p>Iscriviti alla newsletter: ricevi subito il codice sconto e le novità sulle nuove maglie 26/27.</p>" },
+    { "type": "text", "id": "submit_label", "label": "Testo pulsante iscrizione", "default": "Ottieni il codice" },
+    { "type": "text", "id": "discount_code", "label": "Codice sconto", "default": "BENVENUTO10", "info": "Crea lo stesso codice in Sconti nell'admin Shopify." }
+  ]
+}
+{% endschema %}
