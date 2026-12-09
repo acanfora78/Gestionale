@@ -1,7 +1,0 @@
-{
-  "sections": {
-    "main": { "type": "main-page", "settings": {} },
-    "form": { "type": "contact-form", "settings": { "title": "Scrivici", "text": "<p>Domande su taglie, personalizzazioni o un ordine? Compila il modulo o scrivici su WhatsApp.</p>", "whatsapp_hours": "Lun – Sab" } }
-  },
-  "order": ["main", "form"]
-}
